@@ -24,9 +24,9 @@ When Claude Code reaches a human gate, it must:
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 Please review the artefact(s) listed below.
 Reply with one of:
-	• APPROVED   — proceed to the next step
-	• REJECTED   — stop; I will describe what needs to change
-	• EDIT <...> — I will describe a specific change; apply it then re-present
+  • APPROVED   — proceed to the next step
+  • REJECTED   — stop; I will describe what needs to change
+  • EDIT <...> — I will describe a specific change; apply it then re-present
 ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 ```
 

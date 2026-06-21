@@ -1,0 +1,8 @@
+target/
+dbt_packages/
+.pytest_cache/
+__pycache__/
+*.pyc
+.DS_Store
+profiles.yml
+seeds/*.csv
