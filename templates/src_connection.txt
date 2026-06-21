@@ -1,0 +1,6 @@
+server=
+port=1433
+database=
+username=
+password=<REDACTED_USE_ENV_VAR>
+driver=ODBC Driver 18 for SQL Server

@@ -1,0 +1,14 @@
+dbt_project:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: <snowflake_account>
+      user: <snowflake_user>
+      password: <snowflake_password>
+      role: <snowflake_role>
+      warehouse: <snowflake_warehouse>
+      database: <snowflake_database>
+      schema: <snowflake_schema>
+      threads: 4
+      client_session_keep_alive: false

@@ -1,0 +1,11 @@
+# Target Snowflake connection details template
+# Fill in all fields. Do not leave any field blank.
+
+account=
+warehouse=
+database=
+schema=
+username=
+password=<REDACTED_USE_ENV_VAR>
+role=
+authenticator=

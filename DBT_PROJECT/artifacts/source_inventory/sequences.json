@@ -1,0 +1,13 @@
+[
+  {
+    "schema_name": "SalesLT",
+    "sequence_name": "SalesOrderNumber",
+    "data_type": "int",
+    "start_value": "1",
+    "increment": "1",
+    "minimum_value": "-2147483648",
+    "maximum_value": "2147483647",
+    "is_cycling": "0",
+    "current_value": "1"
+  }
+]

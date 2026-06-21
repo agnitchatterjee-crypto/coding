@@ -1,0 +1,47 @@
+SQL Server to Snowflake and DBT migration
+
+- Source information --> connection details to be kept in a txt file named src_connection.txt. 
+- Source information validation (connection validator agent) --> If information is not sufficient please do not infer but raise to send again. DO NOT PROCEED AHEAD. Ask user for required details and help create or edit the src_connection.txt
+- Target information --> connection details to be kept in a txt file named tgt_connection.txt. 
+- Target information validation (connection validator agent) --> If information is not sufficient please do not infer but raise to send again. DO NOT PROCEED AHEAD. Ask user for required details and help create or edit the tgt_connection.txt
+- Code Repository information --> repo url, credentials to be kept in a txt file called repo_connection.txt.
+- Code repository information validation (connection validator agent) --> If information is not sufficient please do not infer but raise to send again. DO NOT PROCEED AHEAD. Ask user for required details and help create or edit the repo_connection.txt
+- Source system role valudation  (connection validator agent)--> If the src roles provided DO NOT have access to fetch metadata, pls do not infer but raise to send again. DO NOT PROCEED AHEAD
+- Getting all artifacts from the source system (data engineer agent) --> tables, views, stored procedures, fucntions, schemas, synonyms, sequences, indexes, etc. Use python based tool called information_fetch_sql_server.py
+- Analyzing for existing code issues  (data engineer agent) - based on the sql server SPs and Functions. Put the results in a .md file called source_code_analysis.md. Use python based tool called sql_server_code_analysis.py 
+- Analyzing for existing performance issues  (data engineer agent) -->  based on the sql server SPs and Functions. Put the results in a .md file called source_performance_analysis.md. Use python based tool called  sql_serverperf_analysis.py
+- Human in the loop validation of source_code_analysis.md
+- Only proceed to next steps pnce above step is validated by humans and given go ahead
+- Human in the loop validation of source_performance_analysis.md
+- Only proceed to next steps once above step is validated by humans and given go ahead
+- Step 1: Help with source to target mapping  (documentation agent)
+- Step 2 : Human in the loop validation of source target mapping
+- Step 3 : Only proceed once Step 2 is validated by humans and given go ahead
+- Step 4 : Create specs.md file for dbt project.  (documentation agent)
+	- The specs.md file should cater to all the pojnts mentioned in @SPECS_TEMPLATE.md
+	- The specs.md file must have formatting based on sample specs.md file kept @SPECS_TEMPLATE.md
+- Step 5: Human in the loop validation of specs.md file
+- Step 6: Only proceed once Step 2 is validated by humans and given go ahead
+- Step 7: Come up with the dbt project following strictly specs.md file that got human approval as part of step #5
+- Step 8: Human in the loop validation of dbt project created
+- Step 9: Only proceed once Step 2 is validated by humans and given go ahead
+- Step 10: Create a long branch out of the main branch called develop. (devops agent)
+- Step 11: Create a feature branch on top of the develop branch. The naming convention should be feature_<agent_name>_<llm_name>_<date in ddmmyyyy>_<time in hh24mmss> (devops agent)
+- Step 12: Push the changes to the feature branch with sufficient comments. (devops agent)
+- Step 13: Human in the loop validation of feature branch code
+- Step 14: Only proceed once Step 13 is validated by humans and given go ahead
+- Step 15: Sample data creation (agent) --> Based on the schemas of bronze tables created, create sample data sets in .csv format and keep as CSV files. (data engineer agent). Use tool sample_data_creation.py
+- Step 16: DBT Unit testing (data engineer agent) --> All unit testing results to be populated in .md file with format dbt_ut_audit_result_<agent_name>_<llm_nmae>_<date in ddmmyyyy>_<time in hh24mmss>.md Unit tests:
+	- Bronze to gold counts matching based on uniqueness key or natural key
+	- Sum of numeric column value matching between bronze to gold
+	- Joins working as expected. Records not blowing up due to incorrect joins
+	- Nulls in column validations for accuracy of logic
+	- Surrogate key should not contain nulls
+	- Date formats should follow standards
+	- End to end dbt project run 1 as part of full refresh mode
+	- End to end dbt project run 1 as part of incremental (not full-refresh mode)
+- Step 17: Human in the loop validation of DBT unit testing based on dbt_ut_audit_result_<agent_name>_<llm_nmae>_<date in ddmmyyyy>_<time in hh24mmss>.md
+- Step 18: Only proceed once Step 13 is validated by humans and given go ahead
+- Step 19: Create PR to push the changes to the develop branch with sufficient comments. (devops agent)
+- Step 20: Human in the loop validation of develop branch
+- Step 21: Only proceed once Step 20 is validated by humans and given go ahead

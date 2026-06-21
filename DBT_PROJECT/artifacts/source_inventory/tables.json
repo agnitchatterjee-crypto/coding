@@ -1,0 +1,254 @@
+[
+  {
+    "object_id": 110623437,
+    "schema_name": "bronze",
+    "table_name": "customers_raw",
+    "create_date": "2026-06-21T04:20:03.860000",
+    "modify_date": "2026-06-21T04:20:03.860000",
+    "column_count": 12,
+    "has_pk": 0
+  },
+  {
+    "object_id": 158623608,
+    "schema_name": "bronze",
+    "table_name": "order_items_raw",
+    "create_date": "2026-06-21T04:20:03.870000",
+    "modify_date": "2026-06-21T04:20:03.870000",
+    "column_count": 8,
+    "has_pk": 0
+  },
+  {
+    "object_id": 142623551,
+    "schema_name": "bronze",
+    "table_name": "orders_raw",
+    "create_date": "2026-06-21T04:20:03.867000",
+    "modify_date": "2026-06-21T04:20:03.867000",
+    "column_count": 11,
+    "has_pk": 0
+  },
+  {
+    "object_id": 174623665,
+    "schema_name": "bronze",
+    "table_name": "payments_raw",
+    "create_date": "2026-06-21T04:20:03.877000",
+    "modify_date": "2026-06-21T04:20:03.877000",
+    "column_count": 8,
+    "has_pk": 0
+  },
+  {
+    "object_id": 126623494,
+    "schema_name": "bronze",
+    "table_name": "products_raw",
+    "create_date": "2026-06-21T04:20:03.863000",
+    "modify_date": "2026-06-21T04:20:03.863000",
+    "column_count": 10,
+    "has_pk": 0
+  },
+  {
+    "object_id": 2099048,
+    "schema_name": "dbo",
+    "table_name": "BuildVersion",
+    "create_date": "2026-06-20T15:41:17.250000",
+    "modify_date": "2026-06-20T15:41:18.360000",
+    "column_count": 4,
+    "has_pk": 1
+  },
+  {
+    "object_id": 34099162,
+    "schema_name": "dbo",
+    "table_name": "ErrorLog",
+    "create_date": "2026-06-20T15:41:17.250000",
+    "modify_date": "2026-06-20T15:41:18.360000",
+    "column_count": 9,
+    "has_pk": 1
+  },
+  {
+    "object_id": 526624919,
+    "schema_name": "gold",
+    "table_name": "dim_channel",
+    "create_date": "2026-06-21T04:20:05.243000",
+    "modify_date": "2026-06-21T04:20:05.250000",
+    "column_count": 2,
+    "has_pk": 1
+  },
+  {
+    "object_id": 382624406,
+    "schema_name": "gold",
+    "table_name": "dim_customer",
+    "create_date": "2026-06-21T04:20:05.230000",
+    "modify_date": "2026-06-21T04:20:05.260000",
+    "column_count": 10,
+    "has_pk": 1
+  },
+  {
+    "object_id": 478624748,
+    "schema_name": "gold",
+    "table_name": "dim_date",
+    "create_date": "2026-06-21T04:20:05.240000",
+    "modify_date": "2026-06-21T04:20:05.260000",
+    "column_count": 8,
+    "has_pk": 1
+  },
+  {
+    "object_id": 430624577,
+    "schema_name": "gold",
+    "table_name": "dim_product",
+    "create_date": "2026-06-21T04:20:05.233000",
+    "modify_date": "2026-06-21T04:20:05.250000",
+    "column_count": 9,
+    "has_pk": 1
+  },
+  {
+    "object_id": 670625432,
+    "schema_name": "gold",
+    "table_name": "fact_payments",
+    "create_date": "2026-06-21T04:20:05.253000",
+    "modify_date": "2026-06-21T04:20:05.253000",
+    "column_count": 9,
+    "has_pk": 1
+  },
+  {
+    "object_id": 574625090,
+    "schema_name": "gold",
+    "table_name": "fact_sales",
+    "create_date": "2026-06-21T04:20:05.250000",
+    "modify_date": "2026-06-21T04:20:05.250000",
+    "column_count": 14,
+    "has_pk": 1
+  },
+  {
+    "object_id": 66099276,
+    "schema_name": "SalesLT",
+    "table_name": "Address",
+    "create_date": "2026-06-20T15:41:17.250000",
+    "modify_date": "2026-06-20T15:41:18.433000",
+    "column_count": 9,
+    "has_pk": 1
+  },
+  {
+    "object_id": 1893581784,
+    "schema_name": "SalesLT",
+    "table_name": "Customer",
+    "create_date": "2026-06-20T15:41:17.227000",
+    "modify_date": "2026-06-20T15:41:18.437000",
+    "column_count": 15,
+    "has_pk": 1
+  },
+  {
+    "object_id": 98099390,
+    "schema_name": "SalesLT",
+    "table_name": "CustomerAddress",
+    "create_date": "2026-06-20T15:41:17.253000",
+    "modify_date": "2026-06-20T15:41:18.390000",
+    "column_count": 5,
+    "has_pk": 1
+  },
+  {
+    "object_id": 2021582240,
+    "schema_name": "SalesLT",
+    "table_name": "Product",
+    "create_date": "2026-06-20T15:41:17.240000",
+    "modify_date": "2026-06-20T15:41:18.463000",
+    "column_count": 17,
+    "has_pk": 1
+  },
+  {
+    "object_id": 2101582525,
+    "schema_name": "SalesLT",
+    "table_name": "ProductCategory",
+    "create_date": "2026-06-20T15:41:17.247000",
+    "modify_date": "2026-06-20T15:41:18.403000",
+    "column_count": 5,
+    "has_pk": 1
+  },
+  {
+    "object_id": 1989582126,
+    "schema_name": "SalesLT",
+    "table_name": "ProductDescription",
+    "create_date": "2026-06-20T15:41:17.237000",
+    "modify_date": "2026-06-20T15:41:18.407000",
+    "column_count": 4,
+    "has_pk": 1
+  },
+  {
+    "object_id": 1941581955,
+    "schema_name": "SalesLT",
+    "table_name": "ProductModel",
+    "create_date": "2026-06-20T15:41:17.227000",
+    "modify_date": "2026-06-20T15:41:18.413000",
+    "column_count": 5,
+    "has_pk": 1
+  },
+  {
+    "object_id": 2053582354,
+    "schema_name": "SalesLT",
+    "table_name": "ProductModelProductDescription",
+    "create_date": "2026-06-20T15:41:17.240000",
+    "modify_date": "2026-06-20T15:41:18.413000",
+    "column_count": 5,
+    "has_pk": 1
+  },
+  {
+    "object_id": 130099504,
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderDetail",
+    "create_date": "2026-06-20T15:41:17.253000",
+    "modify_date": "2026-06-20T15:41:18.463000",
+    "column_count": 9,
+    "has_pk": 1
+  },
+  {
+    "object_id": 162099618,
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderHeader",
+    "create_date": "2026-06-20T15:41:17.257000",
+    "modify_date": "2026-06-20T15:41:18.487000",
+    "column_count": 22,
+    "has_pk": 1
+  },
+  {
+    "object_id": 190623722,
+    "schema_name": "silver",
+    "table_name": "customers",
+    "create_date": "2026-06-21T04:20:04.200000",
+    "modify_date": "2026-06-21T04:20:04.200000",
+    "column_count": 12,
+    "has_pk": 1
+  },
+  {
+    "object_id": 286624064,
+    "schema_name": "silver",
+    "table_name": "order_items",
+    "create_date": "2026-06-21T04:20:04.220000",
+    "modify_date": "2026-06-21T04:20:04.220000",
+    "column_count": 8,
+    "has_pk": 1
+  },
+  {
+    "object_id": 254623950,
+    "schema_name": "silver",
+    "table_name": "orders",
+    "create_date": "2026-06-21T04:20:04.217000",
+    "modify_date": "2026-06-21T04:20:04.217000",
+    "column_count": 11,
+    "has_pk": 1
+  },
+  {
+    "object_id": 318624178,
+    "schema_name": "silver",
+    "table_name": "payments",
+    "create_date": "2026-06-21T04:20:04.223000",
+    "modify_date": "2026-06-21T04:20:04.223000",
+    "column_count": 8,
+    "has_pk": 1
+  },
+  {
+    "object_id": 222623836,
+    "schema_name": "silver",
+    "table_name": "products",
+    "create_date": "2026-06-21T04:20:04.210000",
+    "modify_date": "2026-06-21T04:20:04.210000",
+    "column_count": 10,
+    "has_pk": 1
+  }
+]

@@ -1,0 +1,74 @@
+version: 2
+
+models:
+  - name: silver_customers
+    description: "Cleansed and deduplicated customers with surrogate key"
+    columns:
+      - name: customer_sk
+        description: "Surrogate key — hash of customer_id"
+        tests: [not_null, unique]
+      - name: customer_id
+        description: "Business key from source"
+        tests: [not_null, unique]
+      - name: first_name
+        tests: [not_null]
+      - name: last_name
+        tests: [not_null]
+      - name: email
+        tests: [not_null]
+      - name: is_active
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]
+
+  - name: silver_products
+    description: "Cleansed and deduplicated products with surrogate key"
+    columns:
+      - name: product_sk
+        tests: [not_null, unique]
+      - name: product_id
+        tests: [not_null, unique]
+      - name: product_name
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]
+
+  - name: silver_orders
+    description: "Cleansed and deduplicated order headers with surrogate key"
+    columns:
+      - name: order_sk
+        tests: [not_null, unique]
+      - name: order_id
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null]
+      - name: order_date
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]
+
+  - name: silver_order_items
+    description: "Cleansed and deduplicated order line items with surrogate key"
+    columns:
+      - name: order_item_sk
+        tests: [not_null, unique]
+      - name: order_item_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests: [not_null]
+      - name: product_id
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]
+
+  - name: silver_payments
+    description: "Cleansed and deduplicated payments with surrogate key"
+    columns:
+      - name: payment_sk
+        tests: [not_null, unique]
+      - name: payment_id
+        tests: [not_null, unique]
+      - name: order_id
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]

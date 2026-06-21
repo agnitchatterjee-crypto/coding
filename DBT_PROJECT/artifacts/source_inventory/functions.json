@@ -1,0 +1,56 @@
+[
+  {
+    "object_id": 734625660,
+    "schema_name": "dbo",
+    "function_name": "fn_date_key",
+    "function_type": "SQL_SCALAR_FUNCTION",
+    "create_date": "2026-06-21T04:20:05.767000",
+    "modify_date": "2026-06-21T04:20:05.767000",
+    "function_definition": "CREATE   FUNCTION dbo.fn_date_key(@date_value DATE)\nRETURNS INT\nAS\nBEGIN\n    RETURN CONVERT(INT, CONVERT(CHAR(8), @date_value, 112));\nEND;"
+  },
+  {
+    "object_id": 350624292,
+    "schema_name": "dbo",
+    "function_name": "fn_normalize_text",
+    "function_type": "SQL_SCALAR_FUNCTION",
+    "create_date": "2026-06-21T04:20:04.330000",
+    "modify_date": "2026-06-21T04:20:05.600000",
+    "function_definition": "CREATE   FUNCTION dbo.fn_normalize_text(@value NVARCHAR(4000))\nRETURNS NVARCHAR(4000)\nAS\nBEGIN\n    RETURN NULLIF(UPPER(LTRIM(RTRIM(@value))), N'');\nEND;"
+  },
+  {
+    "object_id": 366624349,
+    "schema_name": "dbo",
+    "function_name": "fn_should_load",
+    "function_type": "SQL_SCALAR_FUNCTION",
+    "create_date": "2026-06-21T04:20:04.430000",
+    "modify_date": "2026-06-21T04:20:05.870000",
+    "function_definition": "CREATE   FUNCTION dbo.fn_should_load(\n    @load_dts DATETIME2(0),\n    @watermark DATETIME2(0)\n)\nRETURNS BIT\nAS\nBEGIN\n    RETURN CASE\n        WHEN @watermark IS NULL THEN 1\n        WHEN @load_dts > @watermark THEN 1\n        ELSE 0\n    END;\nEND;"
+  },
+  {
+    "object_id": 1861581670,
+    "schema_name": "dbo",
+    "function_name": "ufnGetAllCategories",
+    "function_type": "SQL_TABLE_VALUED_FUNCTION",
+    "create_date": "2026-06-20T15:41:17.223000",
+    "modify_date": "2026-06-20T15:41:17.223000",
+    "function_definition": "CREATE FUNCTION [dbo].[ufnGetAllCategories]()\r\nRETURNS @retCategoryInformation TABLE\r\n(\r\n    -- Columns returned by the function\r\n    [ParentProductCategoryName] nvarchar(50) NULL,\r\n    [ProductCategoryName] nvarchar(50) NOT NULL,\r\n    [ProductCategoryID] int NOT NULL\r\n)\r\nAS\r\n-- Returns the CustomerID, first name, and last name for the specified customer.\r\nBEGIN\r\n    WITH CategoryCTE([ParentProductCategoryID], [ProductCategoryID], [Name]) AS\r\n    (\r\n        SELECT [ParentProductCategoryID], [ProductCategoryID], [Name]\r\n        FROM SalesLT.ProductCategory\r\n        WHERE ParentProductCategoryID IS NULL\r\n\r\n    UNION ALL\r\n\r\n        SELECT C.[ParentProductCategoryID], C.[ProductCategoryID], C.[Name]\r\n        FROM SalesLT.ProductCategory AS C\r\n        INNER JOIN CategoryCTE AS BC ON BC.ProductCategoryID = C.ParentProductCategoryID\r\n    )\r\n\r\n    INSERT INTO @retCategoryInformation\r\n    SELECT PC.[Name] AS [ParentProductCategoryName], CCTE.[Name] as [ProductCategoryName], CCTE.[ProductCategoryID]\r\n    FROM CategoryCTE AS CCTE\r\n    JOIN SalesLT.ProductCategory AS PC\r\n    ON PC.[ProductCategoryID] = CCTE.[ParentProductCategoryID];\r\n    RETURN;\r\nEND;\r\n"
+  },
+  {
+    "object_id": 1925581898,
+    "schema_name": "dbo",
+    "function_name": "ufnGetCustomerInformation",
+    "function_type": "SQL_INLINE_TABLE_VALUED_FUNCTION",
+    "create_date": "2026-06-20T15:41:17.227000",
+    "modify_date": "2026-06-20T15:41:17.227000",
+    "function_definition": "CREATE FUNCTION [dbo].[ufnGetCustomerInformation](@CustomerID int)\r\nRETURNS TABLE\r\nAS\r\n-- Returns the CustomerID, first name, and last name for the specified customer.\r\nRETURN (\r\n    SELECT\r\n        CustomerID,\r\n        FirstName,\r\n        LastName\r\n    FROM [SalesLT].[Customer]\r\n    WHERE [CustomerID] = @CustomerID\r\n);\r\n"
+  },
+  {
+    "object_id": 1877581727,
+    "schema_name": "dbo",
+    "function_name": "ufnGetSalesOrderStatusText",
+    "function_type": "SQL_SCALAR_FUNCTION",
+    "create_date": "2026-06-20T15:41:17.223000",
+    "modify_date": "2026-06-20T15:41:17.223000",
+    "function_definition": "CREATE FUNCTION [dbo].[ufnGetSalesOrderStatusText](@Status tinyint)\r\nRETURNS nvarchar(15)\r\nAS\r\n-- Returns the sales order status text representation for the status value.\r\nBEGIN\r\n    DECLARE @ret nvarchar(15);\r\n\r\n    SET @ret =\r\n        CASE @Status\r\n            WHEN 1 THEN 'In process'\r\n            WHEN 2 THEN 'Approved'\r\n            WHEN 3 THEN 'Backordered'\r\n            WHEN 4 THEN 'Rejected'\r\n            WHEN 5 THEN 'Shipped'\r\n            WHEN 6 THEN 'Cancelled'\r\n            ELSE '** Invalid **'\r\n        END;\r\n\r\n    RETURN @ret\r\nEND;\r\n"
+  }
+]

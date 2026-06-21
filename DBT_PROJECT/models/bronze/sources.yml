@@ -1,0 +1,19 @@
+version: 2
+
+sources:
+  - name: src_raw
+    description: >
+      SQL Server bronze tables loaded into Snowflake by the ingestion pipeline.
+      Source schema is RAW — the landing zone populated before dbt runs.
+    schema: RAW
+    tables:
+      - name: customers_raw
+        description: "Raw customer records from SQL Server bronze.customers_raw"
+      - name: orders_raw
+        description: "Raw order header records from SQL Server bronze.orders_raw"
+      - name: order_items_raw
+        description: "Raw order line items from SQL Server bronze.order_items_raw"
+      - name: payments_raw
+        description: "Raw payment records from SQL Server bronze.payments_raw"
+      - name: products_raw
+        description: "Raw product catalogue from SQL Server bronze.products_raw"

@@ -1,0 +1,87 @@
+[
+  {
+    "schema_id": 6,
+    "schema_name": "bronze",
+    "owner": "dbo"
+  },
+  {
+    "schema_id": 16385,
+    "schema_name": "db_accessadmin",
+    "owner": "db_accessadmin"
+  },
+  {
+    "schema_id": 16389,
+    "schema_name": "db_backupoperator",
+    "owner": "db_backupoperator"
+  },
+  {
+    "schema_id": 16390,
+    "schema_name": "db_datareader",
+    "owner": "db_datareader"
+  },
+  {
+    "schema_id": 16391,
+    "schema_name": "db_datawriter",
+    "owner": "db_datawriter"
+  },
+  {
+    "schema_id": 16387,
+    "schema_name": "db_ddladmin",
+    "owner": "db_ddladmin"
+  },
+  {
+    "schema_id": 16392,
+    "schema_name": "db_denydatareader",
+    "owner": "db_denydatareader"
+  },
+  {
+    "schema_id": 16393,
+    "schema_name": "db_denydatawriter",
+    "owner": "db_denydatawriter"
+  },
+  {
+    "schema_id": 16384,
+    "schema_name": "db_owner",
+    "owner": "db_owner"
+  },
+  {
+    "schema_id": 16386,
+    "schema_name": "db_securityadmin",
+    "owner": "db_securityadmin"
+  },
+  {
+    "schema_id": 1,
+    "schema_name": "dbo",
+    "owner": "dbo"
+  },
+  {
+    "schema_id": 8,
+    "schema_name": "gold",
+    "owner": "dbo"
+  },
+  {
+    "schema_id": 2,
+    "schema_name": "guest",
+    "owner": "guest"
+  },
+  {
+    "schema_id": 3,
+    "schema_name": "INFORMATION_SCHEMA",
+    "owner": "INFORMATION_SCHEMA"
+  },
+  {
+    "schema_id": 5,
+    "schema_name": "SalesLT",
+    "owner": "dbo"
+  },
+  {
+    "schema_id": 7,
+    "schema_name": "silver",
+    "owner": "dbo"
+  },
+  {
+    "schema_id": 4,
+    "schema_name": "sys",
+    "owner": "sys"
+  }
+]

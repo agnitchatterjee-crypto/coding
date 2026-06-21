@@ -1,0 +1,108 @@
+version: 2
+
+models:
+  - name: gold_dim_customer
+    description: "Customer dimension — one row per customer"
+    columns:
+      - name: customer_key
+        description: "Surrogate key inherited from silver_customers.customer_sk"
+        tests: [not_null, unique]
+      - name: customer_id
+        tests: [not_null, unique]
+      - name: first_name
+        tests: [not_null]
+      - name: email
+        tests: [not_null]
+      - name: is_active
+        tests: [not_null]
+
+  - name: gold_dim_product
+    description: "Product dimension — one row per product"
+    columns:
+      - name: product_key
+        tests: [not_null, unique]
+      - name: product_id
+        tests: [not_null, unique]
+      - name: product_name
+        tests: [not_null]
+
+  - name: gold_dim_date
+    description: "Date dimension — one row per calendar day from 2020-01-01 to 2030-12-31"
+    columns:
+      - name: date_key
+        description: "YYYYMMDD integer — replaces dbo.fn_date_key logic"
+        tests: [not_null, unique]
+      - name: full_date
+        tests: [not_null, unique]
+      - name: calendar_year
+        tests: [not_null]
+      - name: calendar_month
+        tests: [not_null]
+      - name: is_weekend
+        tests: [not_null]
+
+  - name: gold_dim_channel
+    description: "Channel dimension — distinct channels from silver_orders"
+    columns:
+      - name: channel_key
+        tests: [not_null, unique]
+      - name: channel_name
+        tests: [not_null, unique]
+
+  - name: gold_fact_sales
+    description: "Sales fact — one row per order line item; gross_amount and net_amount computed inline"
+    columns:
+      - name: sales_key
+        tests: [not_null, unique]
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('gold_dim_customer')
+              field: customer_key
+      - name: product_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('gold_dim_product')
+              field: product_key
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('gold_dim_date')
+              field: date_key
+      - name: channel_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('gold_dim_channel')
+              field: channel_key
+      - name: quantity
+        tests: [not_null]
+      - name: unit_price
+        tests: [not_null]
+      - name: gross_amount
+        tests: [not_null]
+      - name: net_amount
+        tests: [not_null]
+
+  - name: gold_fact_payments
+    description: "Payments fact — one row per payment"
+    columns:
+      - name: payment_key
+        tests: [not_null, unique]
+      - name: customer_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('gold_dim_customer')
+              field: customer_key
+      - name: date_key
+        tests:
+          - not_null
+          - relationships:
+              to: ref('gold_dim_date')
+              field: date_key
+      - name: amount
+        tests: [not_null]

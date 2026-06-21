@@ -1,0 +1,6 @@
+# Code repository connection details template
+
+repo_url=
+branch=main
+token_or_ssh_key=<REDACTED_USE_ENV_VAR>
+provider=
