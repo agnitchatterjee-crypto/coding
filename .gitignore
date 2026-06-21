@@ -4,3 +4,5 @@ dbt_packages/
 __pycache__/
 *.pyc
 .DS_Store
+profiles.yml
+seeds/*.csv

@@ -54,10 +54,10 @@ Example: `dbt_ut_audit_result_data_engineer_claude-sonnet-4-6_20062026_143022.md
 ```sql
 -- dbt test file: tests/test_count_match_<entity>.sql
 WITH bronze_count AS (
-	SELECT COUNT(*) AS cnt FROM {{ ref('bronze_<schema>_<table>') }}
+    SELECT COUNT(*) AS cnt FROM {{ ref('bronze_<schema>_<table>') }}
 ),
 gold_count AS (
-	SELECT COUNT(*) AS cnt FROM {{ ref('gold_<domain>_<fact>') }}
+    SELECT COUNT(*) AS cnt FROM {{ ref('gold_<domain>_<fact>') }}
 )
 SELECT 'COUNT_MISMATCH' AS test_failure
 FROM bronze_count b, gold_count g
@@ -69,7 +69,7 @@ WHERE ABS(b.cnt - g.cnt) > 0
 - **SQL pattern:**
 ```sql
 WITH b AS (SELECT SUM(<col>) AS s FROM {{ ref('bronze_...') }}),
-	 g AS (SELECT SUM(<col>) AS s FROM {{ ref('gold_...') }})
+     g AS (SELECT SUM(<col>) AS s FROM {{ ref('gold_...') }})
 SELECT 'SUM_MISMATCH_<col>' FROM b, g WHERE b.s <> g.s
 ```
 
@@ -79,10 +79,10 @@ SELECT 'SUM_MISMATCH_<col>' FROM b, g WHERE b.s <> g.s
 - **SQL pattern:**
 ```sql
 SELECT 'JOIN_FANOUT' FROM (
-	SELECT COUNT(*) AS silver_cnt FROM {{ ref('silver_...') }}
+    SELECT COUNT(*) AS silver_cnt FROM {{ ref('silver_...') }}
 ) s,
 (
-	SELECT COUNT(*) AS bronze_cnt FROM {{ ref('bronze_...') }}
+    SELECT COUNT(*) AS bronze_cnt FROM {{ ref('bronze_...') }}
 ) b
 WHERE s.silver_cnt > b.bronze_cnt * 1.05  -- 5% tolerance
 ```
@@ -97,8 +97,8 @@ WHERE s.silver_cnt > b.bronze_cnt * 1.05  -- 5% tolerance
 -- tests/test_null_surrogate_keys.sql
 SELECT 'NULL_SK' AS failure, model_name, COUNT(*) AS null_count
 FROM (
-	SELECT 'silver_<entity>' AS model_name, sk_<entity> FROM {{ ref('silver_<entity>') }}
-	WHERE sk_<entity> IS NULL
+    SELECT 'silver_<entity>' AS model_name, sk_<entity> FROM {{ ref('silver_<entity>') }}
+    WHERE sk_<entity> IS NULL
 ) t
 GROUP BY 1, 2
 HAVING null_count > 0

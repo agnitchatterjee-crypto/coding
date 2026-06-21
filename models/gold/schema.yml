@@ -58,26 +58,30 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_customer')
-              field: customer_key
+              arguments:
+                to: ref('gold_dim_customer')
+                field: customer_key
       - name: product_key
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_product')
-              field: product_key
+              arguments:
+                to: ref('gold_dim_product')
+                field: product_key
       - name: date_key
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_date')
-              field: date_key
+              arguments:
+                to: ref('gold_dim_date')
+                field: date_key
       - name: channel_key
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_channel')
-              field: channel_key
+              arguments:
+                to: ref('gold_dim_channel')
+                field: channel_key
       - name: quantity
         tests: [not_null]
       - name: unit_price
@@ -96,13 +100,15 @@ models:
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_customer')
-              field: customer_key
+              arguments:
+                to: ref('gold_dim_customer')
+                field: customer_key
       - name: date_key
         tests:
           - not_null
           - relationships:
-              to: ref('gold_dim_date')
-              field: date_key
+              arguments:
+                to: ref('gold_dim_date')
+                field: date_key
       - name: amount
         tests: [not_null]

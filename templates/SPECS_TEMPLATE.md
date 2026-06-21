@@ -2,8 +2,8 @@
 
 > **Instructions for the documentation agent:**
 > Replace every `<placeholder>` with actual values derived from the source-to-target mapping.
-> Do not remove any section heading. If a section does not apply, write "N/A — <reason>".
-> Delete this instruction block before finalising specs.md.
+> Do not remove any section heading. If a section does not apply, write `N/A — <reason>`.
+> Delete this instruction block before finalising `specs.md`.
 
 ---
 
@@ -18,8 +18,6 @@
 | Migration scope | `<number>` tables, `<number>` views, `<number>` SPs, `<number>` functions |
 | dbt version | `>=1.7.0` |
 | dbt adapter | `dbt-snowflake` |
-
----
 
 ## 2. Source System Summary
 
@@ -36,8 +34,6 @@
 
 High-severity code issues to be aware of: `<list from source_code_analysis.md>`
 
----
-
 ## 3. Target Environment
 
 | Setting | Value |
@@ -50,8 +46,6 @@ High-severity code issues to be aware of: `<list from source_code_analysis.md>`
 | Gold schema | `<db>.GOLD` |
 | dbt profile name | |
 | dbt target | `dev` |
-
----
 
 ## 4. Layer Definitions
 
@@ -73,8 +67,6 @@ High-severity code issues to be aware of: `<list from source_code_analysis.md>`
 - **Materialisation:** `table` (unless high volume — then `incremental`)
 - **Naming convention:** `gold_<domain>_<entity>`
 
----
-
 ## 5. Model Inventory
 
 | Model name | Layer | Source objects | Grain | Incremental key | Description |
@@ -85,15 +77,11 @@ High-severity code issues to be aware of: `<list from source_code_analysis.md>`
 
 _Add one row per model._
 
----
-
 ## 6. Incremental Strategy
 
 | Model | Strategy | Unique key | Filter column | Notes |
 |-------|----------|------------|---------------|-------|
 | | `append` / `merge` / `delete+insert` | | | |
-
----
 
 ## 7. Naming Conventions
 
@@ -105,8 +93,6 @@ _Add one row per model._
 | Macro | verb_noun | `generate_surrogate_key` |
 | Test file | model name + `_tests.yml` | `silver_sales_order_tests.yml` |
 | Seed | snake_case | `ref_currency_codes.csv` |
-
----
 
 ## 8. dbt Project Configuration (`dbt_project.yml` outline)
 
@@ -123,22 +109,20 @@ test-paths:  ["tests"]
 macro-paths: ["macros"]
 
 models:
-	<dbt_project_name>:
-		bronze:
-			+schema: BRONZE
-			+materialized: table
-			+tags: ["bronze"]
-		silver:
-			+schema: SILVER
-			+materialized: incremental
-			+tags: ["silver"]
-		gold:
-			+schema: GOLD
-			+materialized: table
-			+tags: ["gold"]
+  <dbt_project_name>:
+    bronze:
+      +schema: BRONZE
+      +materialized: table
+      +tags: ["bronze"]
+    silver:
+      +schema: SILVER
+      +materialized: incremental
+      +tags: ["silver"]
+    gold:
+      +schema: GOLD
+      +materialized: table
+      +tags: ["gold"]
 ```
-
----
 
 ## 9. Testing Strategy
 
@@ -157,8 +141,6 @@ models:
 | `test_no_duplicate_surrogate_keys.sql` | Zero duplicate surrogate keys across all silver models |
 | `test_date_format_standards.sql` | All date columns conform to ISO 8601 |
 
----
-
 ## 10. Execution Order (DAG)
 
 ```
@@ -168,9 +150,6 @@ sources → bronze models → silver models → gold models
 List explicit dependencies here if non-obvious:
 1. `bronze_<table>` must run before `silver_<entity>`
 2. `silver_<entity>` must run before `gold_<fact>`
-3. …
-
----
 
 ## 11. Known Issues and Risks
 
@@ -179,8 +158,6 @@ List explicit dependencies here if non-obvious:
 | | | HIGH / MEDIUM / LOW | |
 
 _Populate from `source_code_analysis.md` and `source_performance_analysis.md`._
-
----
 
 ## 12. Human Gates Passed
 

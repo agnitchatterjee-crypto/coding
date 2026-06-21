@@ -1,7 +1,0 @@
-# Code repository connection details
-# Fill in all fields.
-
-repo_url=         https://github.com/agnitchatterjee-crypto/coding.git
-branch=main       
-token_or_ssh_key=<REDACTED_USE_ENV_VAR>
-provider=github   

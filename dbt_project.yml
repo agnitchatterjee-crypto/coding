@@ -16,6 +16,20 @@ clean-targets:
   - "target"
   - "dbt_packages"
 
+seeds:
+  DBT_PROJECT:
+    +schema: RAW
+    sample_customers_raw:
+      +alias: CUSTOMERS_RAW
+    sample_orders_raw:
+      +alias: ORDERS_RAW
+    sample_order_items_raw:
+      +alias: ORDER_ITEMS_RAW
+    sample_payments_raw:
+      +alias: PAYMENTS_RAW
+    sample_products_raw:
+      +alias: PRODUCTS_RAW
+
 models:
   DBT_PROJECT:
     bronze:
