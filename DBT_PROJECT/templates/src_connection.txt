@@ -6,6 +6,6 @@ port=1433
 database=
 schema=
 username=
-password=
+password=<REDACTED_USE_ENV_VAR>
 role=
 driver=SQL Server

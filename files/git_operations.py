@@ -87,6 +87,36 @@ def checkout_remote_branch(workdir: Path, branch: str) -> tuple[int, str, str]:
     return run(["git", "checkout", "-B", branch, f"origin/{branch}"], cwd=str(workdir))
 
 
+# Fields whose values must never appear in git history
+_SECRET_FIELDS = {"password", "token_or_ssh_key", "private_key", "secret"}
+_REDACTED = "<REDACTED_USE_ENV_VAR>"
+
+
+def redact_credentials(workdir: Path) -> None:
+    """Walk every .txt file in workdir and replace secret field values."""
+    for txt_file in workdir.rglob("*.txt"):
+        try:
+            lines = txt_file.read_text(encoding="utf-8").splitlines()
+            new_lines = []
+            changed = False
+            for line in lines:
+                stripped = line.strip()
+                if stripped.startswith("#") or "=" not in stripped:
+                    new_lines.append(line)
+                    continue
+                key, _, _ = stripped.partition("=")
+                if key.strip().lower() in _SECRET_FIELDS:
+                    new_lines.append(f"{key.strip()}={_REDACTED}")
+                    changed = True
+                else:
+                    new_lines.append(line)
+            if changed:
+                txt_file.write_text("\n".join(new_lines) + "\n", encoding="utf-8")
+                print(f"  Redacted credentials in {txt_file.name}")
+        except Exception as exc:
+            print(f"  WARN: could not redact {txt_file}: {exc}", file=sys.stderr)
+
+
 def sync_project_root(project_root: Path, workdir: Path) -> None:
     workdir.mkdir(parents=True, exist_ok=True)
 
@@ -175,6 +205,9 @@ def commit_push(cfg: dict, branch: str, message: str) -> bool:
     # Copy all project files into workdir (except .git)
     project_root = Path(".").resolve()
     sync_project_root(project_root, workdir)
+
+    # Redact secrets from connection files before committing
+    redact_credentials(workdir)
 
     run(["git", "config", "user.email", "migration-agent@ci.local"], cwd=str(workdir))
     run(["git", "config", "user.name",  "Migration Agent"], cwd=str(workdir))
