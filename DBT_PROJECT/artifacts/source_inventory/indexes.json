@@ -1,0 +1,472 @@
+[
+  {
+    "schema_name": "dbo",
+    "table_name": "BuildVersion",
+    "index_name": "PK__BuildVer__35E58ECA8E63C97A",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "SystemInformationID"
+  },
+  {
+    "schema_name": "dbo",
+    "table_name": "ErrorLog",
+    "index_name": "PK_ErrorLog_ErrorLogID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "ErrorLogID"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_channel",
+    "index_name": "PK__dim_chan__DC18D4752B6C9A0A",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "channel_key"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_channel",
+    "index_name": "UQ__dim_chan__06D71C41807CA29C",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "channel_name"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_customer",
+    "index_name": "PK__dim_cust__C08A712D19F17409",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "customer_key"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_customer",
+    "index_name": "UQ__dim_cust__CD65CB84DE4D2A5F",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "customer_id"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_date",
+    "index_name": "PK__dim_date__67370B447D48646C",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "date_key"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_date",
+    "index_name": "UQ__dim_date__6CE94CEC63E38A2E",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "full_date"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_product",
+    "index_name": "PK__dim_prod__427997321F2B92E8",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "product_key"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "dim_product",
+    "index_name": "UQ__dim_prod__47027DF40F1FAA80",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "product_id"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "fact_payments",
+    "index_name": "PK__fact_pay__2D936BAA0AF5C04C",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "payment_key"
+  },
+  {
+    "schema_name": "gold",
+    "table_name": "fact_sales",
+    "index_name": "PK__fact_sal__A8242BEC47915150",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "sales_key"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Address",
+    "index_name": "AK_Address_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Address",
+    "index_name": "IX_Address_AddressLine1_AddressLine2_City_StateProvince_PostalCode_CountryRegion",
+    "index_type": "NONCLUSTERED",
+    "is_unique": false,
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "key_columns": "AddressLine1, AddressLine2, City, StateProvince, PostalCode, CountryRegion"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Address",
+    "index_name": "IX_Address_StateProvince",
+    "index_type": "NONCLUSTERED",
+    "is_unique": false,
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "key_columns": "StateProvince"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Address",
+    "index_name": "PK_Address_AddressID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "AddressID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Customer",
+    "index_name": "AK_Customer_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Customer",
+    "index_name": "IX_Customer_EmailAddress",
+    "index_type": "NONCLUSTERED",
+    "is_unique": false,
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "key_columns": "EmailAddress"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Customer",
+    "index_name": "PK_Customer_CustomerID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "CustomerID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "CustomerAddress",
+    "index_name": "AK_CustomerAddress_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "CustomerAddress",
+    "index_name": "PK_CustomerAddress_CustomerID_AddressID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "CustomerID, AddressID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Product",
+    "index_name": "AK_Product_Name",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "Name"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Product",
+    "index_name": "AK_Product_ProductNumber",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "ProductNumber"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Product",
+    "index_name": "AK_Product_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "Product",
+    "index_name": "PK_Product_ProductID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "ProductID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductCategory",
+    "index_name": "AK_ProductCategory_Name",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "Name"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductCategory",
+    "index_name": "AK_ProductCategory_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductCategory",
+    "index_name": "PK_ProductCategory_ProductCategoryID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "ProductCategoryID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductDescription",
+    "index_name": "AK_ProductDescription_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductDescription",
+    "index_name": "PK_ProductDescription_ProductDescriptionID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "ProductDescriptionID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductModel",
+    "index_name": "AK_ProductModel_Name",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "Name"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductModel",
+    "index_name": "AK_ProductModel_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductModel",
+    "index_name": "PK_ProductModel_ProductModelID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "ProductModelID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductModelProductDescription",
+    "index_name": "AK_ProductModelProductDescription_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "ProductModelProductDescription",
+    "index_name": "PK_ProductModelProductDescription_ProductModelID_ProductDescriptionID_Culture",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "ProductModelID, ProductDescriptionID, Culture"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderDetail",
+    "index_name": "AK_SalesOrderDetail_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderDetail",
+    "index_name": "IX_SalesOrderDetail_ProductID",
+    "index_type": "NONCLUSTERED",
+    "is_unique": false,
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "key_columns": "ProductID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderDetail",
+    "index_name": "PK_SalesOrderDetail_SalesOrderID_SalesOrderDetailID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "SalesOrderID, SalesOrderDetailID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderHeader",
+    "index_name": "AK_SalesOrderHeader_rowguid",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "rowguid"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderHeader",
+    "index_name": "AK_SalesOrderHeader_SalesOrderNumber",
+    "index_type": "NONCLUSTERED",
+    "is_unique": true,
+    "is_primary_key": false,
+    "is_unique_constraint": true,
+    "key_columns": "SalesOrderNumber"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderHeader",
+    "index_name": "IX_SalesOrderHeader_CustomerID",
+    "index_type": "NONCLUSTERED",
+    "is_unique": false,
+    "is_primary_key": false,
+    "is_unique_constraint": false,
+    "key_columns": "CustomerID"
+  },
+  {
+    "schema_name": "SalesLT",
+    "table_name": "SalesOrderHeader",
+    "index_name": "PK_SalesOrderHeader_SalesOrderID",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "SalesOrderID"
+  },
+  {
+    "schema_name": "silver",
+    "table_name": "customers",
+    "index_name": "PK__customer__CD65CB85C3412B3E",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "customer_id"
+  },
+  {
+    "schema_name": "silver",
+    "table_name": "order_items",
+    "index_name": "PK__order_it__3764B6BCBE9DC901",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "order_item_id"
+  },
+  {
+    "schema_name": "silver",
+    "table_name": "orders",
+    "index_name": "PK__orders__465962298C6CDD10",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "order_id"
+  },
+  {
+    "schema_name": "silver",
+    "table_name": "payments",
+    "index_name": "PK__payments__ED1FC9EADC1168AA",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "payment_id"
+  },
+  {
+    "schema_name": "silver",
+    "table_name": "products",
+    "index_name": "PK__products__47027DF57E2FFD89",
+    "index_type": "CLUSTERED",
+    "is_unique": true,
+    "is_primary_key": true,
+    "is_unique_constraint": false,
+    "key_columns": "product_id"
+  }
+]

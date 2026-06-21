@@ -1,0 +1,16 @@
+{
+  "extracted_at": "2026-06-21T04:55:00.699397",
+  "source": "sqlserveragnitc.database.windows.net",
+  "database": "agnitsqlserver",
+  "artefacts": {
+    "schemas": 17,
+    "tables": 28,
+    "table_columns": 259,
+    "views": 4,
+    "stored_procedures": 4,
+    "functions": 6,
+    "synonyms": 0,
+    "sequences": 1,
+    "indexes": 47
+  }
+}

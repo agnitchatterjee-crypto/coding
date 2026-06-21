@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: bronze_customers_raw
+    description: "Raw customer records — direct copy from SQL Server bronze.customers_raw"
+    columns:
+      - name: customer_id
+        description: "Customer natural key"
+        tests: [not_null]
+      - name: load_dts
+        description: "Load timestamp — watermark column"
+        tests: [not_null]
+
+  - name: bronze_orders_raw
+    description: "Raw order header records — direct copy from SQL Server bronze.orders_raw"
+    columns:
+      - name: order_id
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]
+
+  - name: bronze_order_items_raw
+    description: "Raw order line items — direct copy from SQL Server bronze.order_items_raw"
+    columns:
+      - name: order_item_id
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]
+
+  - name: bronze_payments_raw
+    description: "Raw payment records — direct copy from SQL Server bronze.payments_raw"
+    columns:
+      - name: payment_id
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]
+
+  - name: bronze_products_raw
+    description: "Raw product catalogue — direct copy from SQL Server bronze.products_raw"
+    columns:
+      - name: product_id
+        tests: [not_null]
+      - name: load_dts
+        tests: [not_null]

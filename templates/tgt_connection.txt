@@ -1,0 +1,7 @@
+account=
+warehouse=
+database=
+schema=
+username=
+password=
+role=

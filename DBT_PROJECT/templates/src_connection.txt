@@ -1,0 +1,11 @@
+# Source SQL Server connection details template
+# Fill in all fields. Do not leave any field blank.
+
+server=
+port=1433
+database=
+schema=
+username=
+password=
+role=
+driver=SQL Server

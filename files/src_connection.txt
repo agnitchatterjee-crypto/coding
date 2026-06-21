@@ -1,0 +1,10 @@
+# Source SQL Server connection details
+# Fill in all fields. Do not leave any field blank.
+# Lines starting with # are comments.
+
+server=           sqlserveragnitc.database.windows.net
+port=1433         # default SQL Server port
+database=         agnitsqlserver
+username=         agnitc
+password=<REDACTED_USE_ENV_VAR>
+driver=SQL Server
