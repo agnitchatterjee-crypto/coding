@@ -55,15 +55,15 @@ dbt_project/
 ## Bronze model template
 ```sql
 {{ config(
-	materialized='table',
-	tags=['bronze'],
-	full_refresh=true
+    materialized='table',
+    tags=['bronze'],
+    full_refresh=true
 ) }}
 
 SELECT
-	<col1>,
-	<col2>,
-	CURRENT_TIMESTAMP AS _etl_loaded_at
+    <col1>,
+    <col2>,
+    CURRENT_TIMESTAMP AS _etl_loaded_at
 FROM {{ source('src_<schema>', '<source_table>') }}
 ```
 
@@ -82,36 +82,36 @@ FROM {{ source('src_<schema>', '<source_table>') }}
 ## Silver model template
 ```sql
 {{ config(
-	materialized='incremental',
-	unique_key='sk_<entity>',
-	tags=['silver'],
-	on_schema_change='sync_all_columns'
+    materialized='incremental',
+    unique_key='sk_<entity>',
+    tags=['silver'],
+    on_schema_change='sync_all_columns'
 ) }}
 
 WITH source AS (
-	SELECT * FROM {{ ref('bronze_<schema>_<table>') }}
-	{% if is_incremental() %}
-	WHERE _etl_loaded_at > (SELECT MAX(_etl_loaded_at) FROM {{ this }})
-	{% endif %}
+    SELECT * FROM {{ ref('bronze_<schema>_<table>') }}
+    {% if is_incremental() %}
+    WHERE _etl_loaded_at > (SELECT MAX(_etl_loaded_at) FROM {{ this }})
+    {% endif %}
 ),
 
 deduped AS (
-	SELECT *,
-		ROW_NUMBER() OVER (
-			PARTITION BY <natural_key_cols>
-			ORDER BY _etl_loaded_at DESC
-		) AS _row_num
-	FROM source
+    SELECT *,
+        ROW_NUMBER() OVER (
+            PARTITION BY <natural_key_cols>
+            ORDER BY _etl_loaded_at DESC
+        ) AS _row_num
+    FROM source
 ),
 
 final AS (
-	SELECT
-		{{ dbt_utils.generate_surrogate_key(['<natural_key_cols>']) }} AS sk_<entity>,
-		CAST(<col1> AS <type>) AS <col1>,
-		-- ... remaining columns
-		_etl_loaded_at
-	FROM deduped
-	WHERE _row_num = 1
+    SELECT
+        {{ dbt_utils.generate_surrogate_key(['<natural_key_cols>']) }} AS sk_<entity>,
+        CAST(<col1> AS <type>) AS <col1>,
+        -- ... remaining columns
+        _etl_loaded_at
+    FROM deduped
+    WHERE _row_num = 1
 )
 
 SELECT * FROM final
@@ -147,9 +147,9 @@ SELECT * FROM final
 ```yaml
 packages:
   - package: dbt-labs/dbt_utils
-	version: [">=1.1.0", "<2.0.0"]
+    version: [">=1.1.0", "<2.0.0"]
   - package: dbt-labs/audit_helper
-	version: [">=0.9.0", "<1.0.0"]
+    version: [">=0.9.0", "<1.0.0"]
 ```
 
 ---
@@ -160,14 +160,14 @@ packages:
 Wrap `dbt_utils.generate_surrogate_key` with null-safe coalescing:
 ```sql
 {% macro generate_surrogate_key(field_list) %}
-	{{ dbt_utils.generate_surrogate_key(field_list) }}
+    {{ dbt_utils.generate_surrogate_key(field_list) }}
 {% endmacro %}
 ```
 
 ### get_current_timestamp.sql
 ```sql
 {% macro get_current_timestamp() %}
-	CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP())::TIMESTAMP_NTZ
+    CONVERT_TIMEZONE('UTC', CURRENT_TIMESTAMP())::TIMESTAMP_NTZ
 {% endmacro %}
 ```
 

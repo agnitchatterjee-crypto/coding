@@ -1,0 +1,12 @@
+# Target Snowflake connection details
+# Fill in all fields. Do not leave any field blank.
+# Lines starting with # are comments.
+
+account=HNYUVKX-SC54791
+warehouse=COMPUTE_WH
+database=SAMPLE_PROJECT
+schema=BRONZE
+username=agnitc
+password=<REDACTED_USE_ENV_VAR>
+role=ACCOUNTADMIN
+authenticator=

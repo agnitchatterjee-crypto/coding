@@ -1,0 +1,52 @@
+name: "DBT_PROJECT"
+version: "1.0.0"
+config-version: 2
+
+profile: "dbt_project"
+
+on-run-start:
+  - "{{ audit_batch_run_start() }}"
+
+on-run-end:
+  - "{{ audit_batch_run_end() }}"
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+target-path: "target"
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+seeds:
+  DBT_PROJECT:
+    +schema: RAW
+    sample_customers_raw:
+      +alias: CUSTOMERS_RAW
+    sample_orders_raw:
+      +alias: ORDERS_RAW
+    sample_order_items_raw:
+      +alias: ORDER_ITEMS_RAW
+    sample_payments_raw:
+      +alias: PAYMENTS_RAW
+    sample_products_raw:
+      +alias: PRODUCTS_RAW
+
+models:
+  DBT_PROJECT:
+    bronze:
+      +schema: BRONZE
+      +materialized: table
+      +tags: ["bronze"]
+    silver:
+      +schema: SILVER
+      +materialized: incremental
+      +tags: ["silver"]
+    gold:
+      +schema: GOLD
+      +materialized: table
+      +tags: ["gold"]
